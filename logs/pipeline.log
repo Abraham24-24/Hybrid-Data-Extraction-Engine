@@ -1,0 +1,12 @@
+2026-03-14 15:11:53,040 | INFO | Starting hybrid extraction pipeline
+2026-03-14 15:12:05,631 | INFO | Saved 170 rows to dataset
+2026-03-14 15:12:05,632 | INFO | Pipeline completed successfully
+2026-03-15 07:54:19,838 | INFO | Starting hybrid extraction pipeline
+2026-03-15 07:54:38,979 | INFO | Saved 170 rows to dataset
+2026-03-15 07:54:38,981 | INFO | Pipeline completed successfully
+2026-03-15 08:04:02,578 | INFO | Starting hybrid extraction pipeline
+2026-03-15 08:04:32,665 | INFO | Saved 180 rows to dataset
+2026-03-15 08:04:32,666 | INFO | Pipeline completed successfully
+2026-03-16 10:37:34,847 | INFO | Starting hybrid extraction pipeline
+2026-03-16 10:39:53,677 | INFO | Saved 1120 rows to dataset
+2026-03-16 10:39:53,679 | INFO | Pipeline completed successfully
