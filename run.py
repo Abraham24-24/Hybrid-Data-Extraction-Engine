@@ -21,6 +21,8 @@ logger = setup_logger()
 
 def save_data(data):
 
+        os.makedirs("data", exist_ok=True)
+
     df = pd.DataFrame(data)
 
     df.to_csv(
