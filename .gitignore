@@ -21,6 +21,10 @@ output/
 data/dataset.csv
 data/dataset.json
 
+# Generated SQLite databases
+data/*.db
+data/*.db-*
+
 # Testing and coverage
 .pytest_cache/
 .coverage
