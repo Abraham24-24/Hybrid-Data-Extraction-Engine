@@ -21,7 +21,12 @@ def scrape_books(pages=STATIC_PAGES):
             print(f"Skipping page {page}: all retries failed.")
             continue
 
-        soup = BeautifulSoup(response.text, "lxml")
+        soup = BeautifulSoup(
+            response.content,
+            "lxml",
+            from_encoding="utf-8"
+        )
+
         books = soup.find_all("article", class_="product_pod")
 
         for book in books:
