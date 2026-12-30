@@ -1,7 +1,10 @@
 import logging
+import os
 
 
 def setup_logger():
+
+    os.makedirs("logs", exist_ok=True)
 
     logger = logging.getLogger("scraper")
     logger.setLevel(logging.INFO)
