@@ -13,7 +13,7 @@ from utils.logger import setup_logger
 from config import ENABLE_SELENIUM
 
 
-# Load environment variables (.env file)
+# Load environment variables
 load_dotenv()
 
 logger = setup_logger()
@@ -21,7 +21,7 @@ logger = setup_logger()
 
 def save_data(data):
 
-        os.makedirs("data", exist_ok=True)
+    os.makedirs("data", exist_ok=True)
 
     df = pd.DataFrame(data)
 
