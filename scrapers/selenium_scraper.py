@@ -1,7 +1,11 @@
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.common.by import By
-import time
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+
+
+SELENIUM_URL = "https://quotes.toscrape.com/js/"
 
 
 def selenium_scrape_books():
@@ -11,29 +15,42 @@ def selenium_scrape_books():
     options = Options()
     options.add_argument("--headless")
 
-    driver = webdriver.Chrome(options=options)
-
-    url = "https://quotes.toscrape.com/js/"
-    driver.get(url)
-
-    time.sleep(2)
-
-    quotes = driver.find_elements(By.CLASS_NAME, "quote")
-
     results = []
 
-    for quote in quotes:
+    driver = webdriver.Chrome(options=options)
 
-        text = quote.find_element(By.CLASS_NAME, "text").text
-        author = quote.find_element(By.CLASS_NAME, "author").text
+    try:
+        driver.set_page_load_timeout(30)
+        driver.get(SELENIUM_URL)
 
-        results.append({
-            "title": text,
-            "price": "SELENIUM_DATA",
-            "source": "selenium_scraper"
-        })
+        quotes = WebDriverWait(driver, 15).until(
+            EC.presence_of_all_elements_located(
+                (By.CLASS_NAME, "quote")
+            )
+        )
 
-    driver.quit()
+        for quote in quotes:
+
+            text_elements = quote.find_elements(
+                By.CLASS_NAME, "text"
+            )
+
+            author_elements = quote.find_elements(
+                By.CLASS_NAME, "author"
+            )
+
+            if not text_elements or not author_elements:
+                continue
+
+            results.append({
+                "title": text_elements[0].text.strip(),
+                "author": author_elements[0].text.strip(),
+                "price": None,
+                "source": "selenium_scraper"
+            })
+
+    finally:
+        driver.quit()
 
     print(f"Collected {len(results)} JS-rendered quotes")
 
