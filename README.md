@@ -2,15 +2,79 @@
 
 
 
-A modular Python scraping pipeline designed to extract structured datasets from multiple web sources including static HTML pages, asynchronous endpoints, APIs, and JavaScript-rendered content.
+A modular Python data extraction pipeline that collects, validates, deduplicates and exports structured datasets from static HTML pages, asynchronous HTTP requests, REST APIs and JavaScript-rendered websites.
 
 
 
-This project demonstrates a scalable data extraction architecture similar to those used in real-world data engineering pipelines and AI training data collection systems.
+The project demonstrates practical data engineering workflows for automated data collection, dataset preparation and reproducible data processing.
 
 
 
-\---
+\## Verified Pipeline Results
+
+
+
+End-to-end test conducted on December 30, 2026, using Python 3.14.3 on Windows.
+
+
+
+| Metric | Result |
+
+|---|---:|
+
+| Static HTML records | 60 |
+
+| Asynchronous records | 100 |
+
+| API records | 10 |
+
+| JavaScript-rendered records | 10 |
+
+| Total raw records | 180 |
+
+| Duplicate records removed | 60 |
+
+| Invalid records | 0 |
+
+| Unique validated records | 120 |
+
+| Execution time | Approximately 15 seconds |
+
+
+
+Results depend on network conditions, source availability and configuration.
+
+
+
+\## Features
+
+
+
+\- Static HTML extraction using Requests and BeautifulSoup.
+
+\- Concurrent asynchronous extraction using aiohttp.
+
+\- REST API extraction with response validation.
+
+\- JavaScript-rendered page extraction using Selenium.
+
+\- Configurable pagination and concurrency.
+
+\- HTTP request timeouts and retry handling.
+
+\- UTF-8 character encoding support.
+
+\- Record validation and price normalization.
+
+\- Cross-source deduplication with source attribution.
+
+\- CSV, JSON and SQLite exports.
+
+\- Transactional SQLite dataset replacement.
+
+\- Configurable command-line interface.
+
+\- Pipeline execution logging.
 
 
 
@@ -18,175 +82,75 @@ This project demonstrates a scalable data extraction architecture similar to tho
 
 
 
-The scraping engine is designed using a modular pipeline architecture.
+```mermaid
 
+flowchart TD
 
+&#x20;   A\[Command-Line Interface] --> B\[Static HTML Scraper]
 
-Each data source is handled by an independent scraper module and then aggregated into a unified dataset.
+&#x20;   A --> C\[Async Scraper]
 
+&#x20;   A --> D\[API Scraper]
 
+&#x20;   A --> E\[Selenium Scraper]
 
-Pipeline components:
+&#x20;   B --> F\[Data Aggregation]
 
+&#x20;   C --> F
 
+&#x20;   D --> F
 
-1\. Static Scraper  
+&#x20;   E --> F
 
-Handles traditional HTML pages using Requests + BeautifulSoup.
+&#x20;   F --> G\[Data Validation]
 
+&#x20;   G --> H\[Normalization and Deduplication]
 
+&#x20;   H --> I\[CSV Export]
 
-2\. Async Scraper  
+&#x20;   H --> J\[JSON Export]
 
-Performs concurrent HTTP requests using aiohttp to increase scraping speed.
+&#x20;   H --> K\[SQLite Database]
 
+&#x20;   A -.-> L\[Execution Logging]
 
+&#x20;   H -.-> L
 
-3\. API Scraper  
+```
 
-Retrieves structured data directly from API endpoints.
 
 
+\## Technology Stack
 
-4\. Selenium Scraper  
 
-Extracts content from JavaScript-rendered pages.
 
+| Technology | Purpose |
 
+|---|---|
 
-5\. Request Manager  
+| Python | Core pipeline development |
 
-Handles retries, headers, and proxy configuration.
+| Requests | HTTP requests |
 
+| BeautifulSoup | HTML parsing |
 
+| lxml | HTML parsing backend |
 
-6\. Logging System  
+| aiohttp | Asynchronous HTTP requests |
 
-Records pipeline execution and failures.
+| asyncio | Concurrent task execution |
 
+| Selenium | Browser-based extraction |
 
+| Pandas | Structured data processing and CSV export |
 
-7\. Data Aggregation Layer  
+| SQLite | Local database storage |
 
-Combines all scraped data and exports structured datasets.
+| argparse | Command-line configuration |
 
+| python-dotenv | Environment configuration |
 
-
-
-
-\---
-
-
-
-\## Key Features
-
-
-
-\- Static HTML scraping using Requests + BeautifulSoup  
-
-\- Asynchronous concurrent scraping using aiohttp  
-
-\- API data extraction  
-
-\- JavaScript-rendered page scraping using Selenium  
-
-\- Centralized request manager with retry logic  
-
-\- Proxy-ready environment configuration  
-
-\- Configurable scraping pipeline  
-
-\- Structured dataset export (CSV and JSON)  
-
-\- Logging system for monitoring pipeline execution  
-
-
-
-\---
-
-
-
-\## Project Structure
-
-
-
-hybrid\_extraction\_engine
-
-
-
-scrapers  
-
-\- static\_scraper.py  
-
-\- async\_scraper.py  
-
-\- api\_scraper.py  
-
-\- selenium\_scraper.py  
-
-
-
-utils  
-
-\- request\_manager.py  
-
-\- logger.py  
-
-
-
-data  
-
-\- .gitkeep  
-
-
-
-logs  
-
-\- .gitkeep  
-
-
-
-run.py  
-
-config.py  
-
-requirements.txt  
-
-README.md  
-
-.gitignore  
-
-
-
-\---
-
-
-
-\## Data Pipeline Flow
-
-
-
-1\. Static scraper extracts HTML content from paginated pages.  
-
-2\. Async scraper performs concurrent requests to increase scraping speed.  
-
-3\. API scraper retrieves structured data from endpoints.  
-
-4\. Selenium scraper handles JavaScript-rendered pages.  
-
-5\. All extracted datasets are merged into a unified dataset.  
-
-6\. The final dataset is exported as:
-
-
-
-data/dataset.csv  
-
-data/dataset.json
-
-
-
-\---
+| logging | Pipeline monitoring |
 
 
 
@@ -194,81 +158,359 @@ data/dataset.json
 
 
 
-Clone the repository:
+\### Prerequisites
 
 
 
-git clone https://github.com/Pillze24/hybrid\_extraction\_engine.git
+\- Python 3.14 was used for the verified development environment.
+
+\- Git.
+
+\- Google Chrome for Selenium extraction.
+
+\- Internet access to the demonstration data sources.
 
 
 
-Move into the project directory:
+\### Clone the repository
 
 
 
-cd hybrid\_extraction\_engine
+```bash
+
+git clone https://github.com/Abraham24-24/Hybrid-Data-Extraction-Engine.git
+
+cd Hybrid-Data-Extraction-Engine
+
+```
 
 
 
-Install dependencies:
+\### Create a virtual environment
 
 
 
-pip install -r requirements.txt
+```bash
+
+python -m venv .venv
+
+```
 
 
 
-\---
+Windows:
 
 
 
-\## Running the Pipeline
+```bat
+
+.venv\\Scripts\\activate
+
+```
 
 
 
-Execute the scraping engine:
+Linux and macOS:
 
 
+
+```bash
+
+source .venv/bin/activate
+
+```
+
+
+
+\### Install dependencies
+
+
+
+```bash
+
+python -m pip install -r requirements.txt
+
+```
+
+
+
+Verify the installation:
+
+
+
+```bash
+
+python -m pip check
+
+```
+
+
+
+\## Usage
+
+
+
+Run the complete pipeline:
+
+
+
+```bash
 
 python run.py
 
-
-
-After execution the dataset will be saved in:
-
-
-
-data/dataset.csv  
-
-data/dataset.json
+```
 
 
 
-\---
+Display available command-line options:
 
 
 
-\## Technologies Used
+```bash
+
+python run.py --help
+
+```
 
 
 
-Python  
-
-Requests  
-
-BeautifulSoup  
-
-aiohttp  
-
-Selenium  
-
-Pandas  
-
-python-dotenv  
+Run with custom settings:
 
 
 
-\---
+```bash
+
+python run.py --static-pages 3 --async-pages 5 --concurrency 3 --api-limit 10
+
+```
+
+
+
+Run without Selenium:
+
+
+
+```bash
+
+python run.py --skip-selenium
+
+```
+
+
+
+\### Command-Line Options
+
+
+
+| Argument | Description | Default |
+
+|---|---|---:|
+
+| --static-pages | Number of static HTML pages, from 1 to 50 | 3 |
+
+| --async-pages | Number of asynchronous pages, from 1 to 50 | 5 |
+
+| --concurrency | Concurrent async connections, from 1 to 5 | 3 |
+
+| --api-limit | Maximum API records, from 1 to 100 | 10 |
+
+| --skip-selenium | Disable browser-based extraction | False |
+
+
+
+\## Demonstration Data Sources
+
+
+
+The current adapters use publicly available demonstration endpoints:
+
+
+
+\- Books to Scrape — static and asynchronous extraction.
+
+\- JSONPlaceholder — REST API extraction.
+
+\- Quotes to Scrape — JavaScript-rendered extraction.
+
+
+
+These adapters demonstrate extraction techniques without relying on proprietary business datasets.
+
+
+
+\## Data Processing
+
+
+
+The validation module performs the following operations:
+
+
+
+1\. Rejects malformed or incomplete records.
+
+2\. Normalizes title whitespace.
+
+3\. Converts book prices into numeric values.
+
+4\. Preserves missing prices for non-book records.
+
+5\. Classifies records by data type.
+
+6\. Identifies duplicate records.
+
+7\. Preserves source attribution across overlapping book records.
+
+8\. Produces validation statistics.
+
+
+
+Books are currently deduplicated using normalized titles and prices. API posts are identified by their source IDs, while quotes are identified by their text and author.
+
+
+
+\## Output Schema
+
+
+
+| Field | Description |
+
+|---|---|
+
+| title | Normalized record title or quote |
+
+| price | Numeric book price, where applicable |
+
+| currency | Currency code for book prices |
+
+| author | Quote author, where applicable |
+
+| source\_id | External API record identifier |
+
+| record\_type | book, api\_post or quote |
+
+| sources | Extraction methods that collected the record |
+
+
+
+\## Generated Outputs
+
+
+
+After successful execution, the pipeline creates:
+
+
+
+```text
+
+data/
+
+├── dataset.csv
+
+├── dataset.json
+
+└── dataset.db
+
+
+
+logs/
+
+└── pipeline.log
+
+```
+
+
+
+The SQLite database contains a records table holding the latest validated dataset.
+
+
+
+Each successful export replaces the previous snapshot.
+
+
+
+Generated datasets, logs and environment files are excluded from version control.
+
+
+
+\## Querying the SQLite Database
+
+
+
+Example queries:
+
+
+
+```sql
+
+SELECT record\_type, COUNT(\*) AS total\_records
+
+FROM records
+
+GROUP BY record\_type;
+
+```
+
+
+
+```sql
+
+SELECT title, price, currency
+
+FROM records
+
+WHERE record\_type = 'book'
+
+ORDER BY price DESC
+
+LIMIT 10;
+
+```
+
+
+
+\## Project Structure
+
+
+
+```text
+
+Hybrid-Data-Extraction-Engine/
+
+├── scrapers/
+
+│   ├── static\_scraper.py
+
+│   ├── async\_scraper.py
+
+│   ├── api\_scraper.py
+
+│   └── selenium\_scraper.py
+
+├── utils/
+
+│   ├── request\_manager.py
+
+│   ├── logger.py
+
+│   └── sqlite\_store.py
+
+├── config.py
+
+├── validator.py
+
+├── run.py
+
+├── requirements.txt
+
+├── .env.example
+
+├── .gitignore
+
+├── LICENSE
+
+└── README.md
+
+```
 
 
 
@@ -276,31 +518,119 @@ python-dotenv
 
 
 
-This project demonstrates architecture used for:
+\- Learning data engineering and extraction workflows.
+
+\- Automated collection of structured demonstration datasets.
+
+\- Preparing datasets for analytics and research.
+
+\- Experimenting with asynchronous HTTP requests.
+
+\- Prototyping multi-source data pipelines.
 
 
 
-\- Web data extraction  
-
-\- Automated dataset generation  
-
-\- Data collection for AI training pipelines  
-
-\- Large-scale scraping workflows  
+\## Current Limitations
 
 
 
-\---
+\- The current extraction adapters target demonstration websites rather than arbitrary URLs.
+
+\- External website changes may affect extraction results.
+
+\- Title-and-price deduplication is demonstration-specific and may need stronger product identifiers.
+
+\- Individual page failures can produce partially collected datasets.
+
+\- Automated regression testing and continuous integration are planned.
+
+\- Production-scale reliability and performance have not been established.
 
 
 
-\## Disclaimer
+\## Roadmap
 
 
 
-This project is built for educational and demonstration purposes only.
+\- \[x] Static HTML extraction
+
+\- \[x] Asynchronous extraction
+
+\- \[x] REST API extraction
+
+\- \[x] JavaScript-rendered extraction
+
+\- \[x] Data validation and normalization
+
+\- \[x] Source-aware deduplication
+
+\- \[x] CSV and JSON exports
+
+\- \[x] SQLite integration
+
+\- \[x] Command-line interface
+
+\- \[ ] Automated unit and integration tests
+
+\- \[ ] GitHub Actions continuous integration
+
+\- \[ ] Improved rate limiting and failure reporting
+
+\- \[ ] Python package distribution
+
+\- \[ ] Versioned releases
+
+\- \[ ] Additional configurable extraction adapters
 
 
 
-Always respect website Terms of Service and robots.txt policies when scraping.
+\## Contributing
+
+
+
+Feedback, bug reports and suggestions are welcome through GitHub Issues.
+
+
+
+Contributors should describe the problem, proposed improvement and relevant reproduction steps when applicable.
+
+
+
+\## Responsible Use
+
+
+
+Respect website terms of service, robots.txt directives, applicable data protection requirements and reasonable request limits.
+
+
+
+The project is intended for educational, research and authorized data extraction workflows.
+
+
+
+\## License
+
+
+
+The original software in this repository is distributed under the MIT License.
+
+
+
+Third-party content and extracted data remain subject to their respective terms and rights.
+
+
+
+See LICENSE for details.
+
+
+
+\## Maintainer
+
+
+
+Abraham Adeboye
+
+
+
+GitHub: https://github.com/Abraham24-24
 
