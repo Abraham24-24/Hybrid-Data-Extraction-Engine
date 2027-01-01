@@ -1,0 +1,79 @@
+name: Bug Report
+description: Report a reproducible problem with the extraction engine.
+title: "[Bug]: "
+labels: ["bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Hybrid Data Extraction Engine.
+        Please provide enough information to reproduce the problem.
+        Do not include passwords, tokens, or private data.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: Explain what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install dependencies
+        2. Run the pipeline
+        3. Observe the error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "3.14.3"
+    validations:
+      required: true
+
+  - type: input
+    id: project-version
+    attributes:
+      label: Project version
+      placeholder: "v1.0.0 or commit SHA"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error logs
+      description: Remove sensitive information before sharing.
+      render: shell
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked for existing reports of this problem.
+          required: true
