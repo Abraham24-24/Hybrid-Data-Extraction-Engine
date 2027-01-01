@@ -150,6 +150,8 @@ Run without Selenium:
 python run.py --skip-selenium
 ```
 
+Run an offline validation and export demo (no internet required) using the synthetic fixtures in `examples/offline_records.json`: see [docs/offline-demo.md](docs/offline-demo.md).
+
 ### Command-Line Options
 
 | Argument | Description | Default |
