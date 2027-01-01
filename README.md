@@ -266,13 +266,25 @@ Hybrid-Data-Extraction-Engine/
 - Experimenting with asynchronous HTTP requests.
 - Prototyping multi-source data pipelines.
 
+## Automated Testing
+
+The project includes 30 automated tests covering data validation, SQLite storage, pipeline integration and HTTP reliability. GitHub Actions verifies the test suite on Windows and Ubuntu using Python 3.14.
+
+Run the tests locally:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ## Current Limitations
 
 - The current extraction adapters target demonstration websites rather than arbitrary URLs.
 - External website changes may affect extraction results.
 - Title-and-price deduplication is demonstration-specific and may need stronger product identifiers.
 - Individual page failures can produce partially collected datasets.
-- Automated regression testing and continuous integration are planned.
+- Automated tests use mocked network responses; live website availability is not guaranteed.
+- Rate-limit handling is currently local to the static request manager.
+- Exports are not atomic across all three formats.
 - Production-scale reliability and performance have not been established.
 
 ## Roadmap
@@ -286,9 +298,10 @@ Hybrid-Data-Extraction-Engine/
 - [x] CSV and JSON exports
 - [x] SQLite integration
 - [x] Command-line interface
-- [ ] Automated unit and integration tests
-- [ ] GitHub Actions continuous integration
-- [ ] Improved rate limiting and failure reporting
+- [x] Automated unit and integration tests
+- [x] GitHub Actions continuous integration
+- [x] Static HTTP request reliability improvements
+- [ ] Pipeline-wide rate-limit coordination and failure reporting
 - [ ] Python package distribution
 - [ ] Versioned releases
 - [ ] Additional configurable extraction adapters
