@@ -1,5 +1,7 @@
 # Hybrid Data Extraction Engine
 
+[![Python CI](https://github.com/Abraham24-24/Hybrid-Data-Extraction-Engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Abraham24-24/Hybrid-Data-Extraction-Engine/actions/workflows/ci.yml)
+
 A modular Python data extraction pipeline that collects, validates, deduplicates and exports structured datasets from static HTML pages, asynchronous HTTP requests, REST APIs and JavaScript-rendered websites.
 
 The project demonstrates practical data engineering workflows for automated data collection, dataset preparation and reproducible data processing.
