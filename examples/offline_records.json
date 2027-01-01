@@ -1,0 +1,32 @@
+[
+  {
+    "title": "  Field Guide to   Offline Pipelines ",
+    "price": "£19.50",
+    "source": "html_scraper"
+  },
+  {
+    "title": "Field Guide to Offline Pipelines",
+    "price": "19.50",
+    "source": "async_scraper"
+  },
+  {
+    "title": "Practical Data Cleaning",
+    "price": "£24.00",
+    "source": "async_scraper"
+  },
+  {
+    "title": "Sample API Post: Batch Processing Notes",
+    "source_id": 101,
+    "source": "api_scraper"
+  },
+  {
+    "title": "Clean inputs make reproducible pipelines easier to debug.",
+    "author": "  Jordan   Example ",
+    "source": "selenium_scraper"
+  },
+  {
+    "title": "Invalid Book Without Price",
+    "price": null,
+    "source": "html_scraper"
+  }
+]
